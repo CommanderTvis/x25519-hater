@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "x25519-hater",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Blocks pages whose TLS connection negotiated a key exchange that is not post-quantum safe.",
   "minimum_chrome_version": "118",
   "permissions": [

@@ -6,8 +6,10 @@ Plain JS.
 
 ## Load it
 
+Get the code by cloning this repository, or download the zip from the [latest release](https://github.com/CommanderTvis/x25519-hater/releases/latest) and unzip it.
+
 1. Open `chrome://extensions` (or `brave://extensions` in Brave) and turn on Developer mode.
-2. Click "Load unpacked" and select this directory.
+2. Click "Load unpacked" and select the folder.
 3. After editing a file, click the reload arrow on the extension's card.
 
 The extension reads the negotiated group through `chrome.debugger`, so the browser shows a bar saying the extension "started debugging this browser". Clicking "Cancel" on it turns protection off (the toolbar badge shows OFF) until you turn it back on from the popup.
