@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blocked: not post-quantum</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 560px; margin: 12vh auto; padding: 0 24px; }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    code { font-family: ui-monospace, monospace; padding: 1px 4px; border-radius: 4px; background: color-mix(in srgb, currentColor 10%, transparent); }
+    .url { word-break: break-all; opacity: .75; }
+    button { font: inherit; padding: 6px 14px; margin-right: 8px; cursor: pointer; }
+  </style>
+  <script type="module" src="blocked.js"></script>
+</head>
+<body>
+  <h1>Blocked <span id="host"></span></h1>
+  <p id="reason"></p>
+  <p class="url" id="url"></p>
+  <p>
+    <button id="continue">Whitelist and continue</button>
+    <button id="back">Go back</button>
+  </p>
+</body>
+</html>

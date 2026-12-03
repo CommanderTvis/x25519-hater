@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>x25519-hater</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <section id="current">
+    <div id="host" class="host"></div>
+    <div class="row"><span id="badge" class="badge"></span><span id="group" class="group"></span></div>
+    <p id="note" class="note" hidden></p>
+    <button id="toggle" hidden></button>
+  </section>
+  <section id="off" hidden>
+    <p class="note">Protection is off: the debugger bar was cancelled, so no tab is being inspected.</p>
+    <button id="enable">Turn protection back on</button>
+  </section>
+  <section>
+    <h2>Whitelist</h2>
+    <ul id="list"></ul>
+    <p id="empty" class="note">No sites whitelisted.</p>
+  </section>
+</body>
+</html>
