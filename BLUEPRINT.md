@@ -172,7 +172,6 @@ x25519-hater/
   popup.html  popup.js  popup.css
   blocked.html  blocked.js
   icons/  icon-16.png  icon-48.png  icon-128.png
-  .github/workflows/release.yml   tag-triggered release zip
   README.md
   LICENSE              Apache License 2.0
   BLUEPRINT.md
@@ -195,7 +194,7 @@ The manifest, in outline:
 = `brave://extensions` or `chrome://extensions` → Developer mode → Load unpacked → pick the repo directory — works on release builds of both with nothing installed and persists across restarts
 - Packing a `.crx` from the extensions page — a single file to hand to another machine, at the cost of re-packing after every change
 
-Releases are built by GitHub Actions (`.github/workflows/release.yml`): pushing a tag `vX.Y.Z` that matches `version` in `manifest.json` zips the extension files and attaches the zip to a GitHub release. The zip is unpacked and loaded the same way as the repository directory.
+Versions are plain git tags `vX.Y.Z` matching `version` in `manifest.json`; there is no CI and no release artifact. To install a version, download GitHub's source zip for its tag (`https://github.com/CommanderTvis/x25519-hater/archive/refs/tags/vX.Y.Z.zip`), unzip it, and load the folder the same way as the repository directory.
 
 Steps to run:
 

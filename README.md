@@ -6,7 +6,7 @@ Plain JS.
 
 ## Load it
 
-Get the code by cloning this repository, or download the zip from the [latest release](https://github.com/CommanderTvis/x25519-hater/releases/latest) and unzip it.
+Get the code by cloning this repository, or download the source zip of a tag, for example [v0.0.1](https://github.com/CommanderTvis/x25519-hater/archive/refs/tags/v0.0.1.zip), and unzip it.
 
 1. Open `chrome://extensions` (or `brave://extensions` in Brave) and turn on Developer mode.
 2. Click "Load unpacked" and select the folder.
