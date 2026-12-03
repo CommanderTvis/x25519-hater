@@ -194,7 +194,7 @@ The manifest, in outline:
 = `brave://extensions` or `chrome://extensions` → Developer mode → Load unpacked → pick the repo directory — works on release builds of both with nothing installed and persists across restarts
 - Packing a `.crx` from the extensions page — a single file to hand to another machine, at the cost of re-packing after every change
 
-Versions are plain git tags `vX.Y.Z` matching `version` in `manifest.json`; there is no CI and no release artifact. To install a version, download GitHub's source zip for its tag (`https://github.com/CommanderTvis/x25519-hater/archive/refs/tags/vX.Y.Z.zip`), unzip it, and load the folder the same way as the repository directory.
+Versions are plain git tags `X.Y.Z`, with no `v` prefix, matching `version` in `manifest.json`; there is no CI and no release artifact. To install a version, download GitHub's source zip for its tag (`https://github.com/CommanderTvis/x25519-hater/archive/refs/tags/X.Y.Z.zip`), unzip it, and load the folder the same way as the repository directory.
 
 Steps to run:
 
