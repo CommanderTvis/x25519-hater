@@ -25,7 +25,7 @@ async function init() {
   knownGroups = session.knownGroups;
   protectionOff = session.protectionOff;
   await updateBadge();
-  if (!protectionOff) await attachAll();
+  if (!protectionOff) attachAll().catch((e) => console.error('attachAll', e));
 }
 
 // ---- debugger sessions ------------------------------------------------------
@@ -86,7 +86,7 @@ async function enableProtection() {
   protectionOff = false;
   await chrome.storage.session.set({ protectionOff });
   await updateBadge();
-  await attachAll();
+  attachAll().catch((e) => console.error('attachAll', e));
 }
 
 async function updateBadge() {
