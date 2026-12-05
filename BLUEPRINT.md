@@ -56,7 +56,7 @@ Some HTTPS loads carry no group: pages restored from the back/forward cache, ser
 - Block — strictly fail closed, for someone who prefers false positives to any unverified page
 
 !control select plain-http
-= Block plain `http://` top-level navigations — no TLS is strictly worse than classical TLS
+= Block plain `http://` top-level navigations except localhost — local development sites do not expose traffic to the network
 - Allow — HTTP is out of the extension's stated concern, and Brave's HTTPS upgrading and Chrome's HTTPS-First mode already cover most of it
 
 ## Shape of the system
@@ -239,6 +239,7 @@ The decisions are recorded in the control blocks above. The ones that shape ever
 - The code uses only APIs common to Brave and Chrome; nothing branches on which browser it runs in.
 - The extension never sends anything over the network itself. It reads response metadata the browser already has.
 - A top-level page whose response reported a classical group, on a host not on the whitelist, is stopped and replaced by the block page as soon as the response is seen.
+- Plain HTTP is blocked except on `localhost` and its subdomains.
 - The whitelist changes only through an explicit user action in the popup or on the block page.
 - `isPostQuantum` treats any group it does not recognise as classical.
 - When the extension is not inspecting a tab, the popup says so; it never shows a verdict it did not observe.

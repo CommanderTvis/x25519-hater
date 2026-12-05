@@ -111,7 +111,7 @@ async function record(tabId, rec) {
 async function decide(tabId, url, group, verdict, remembered = false) {
   const host = hostOf(url);
   await record(tabId, { url, host, group, verdict, remembered });
-  if (!whitelist.has(host) && isBlocking(verdict)) await block(tabId, url, group, verdict);
+  if (!whitelist.has(host) && isBlocking(verdict, url)) await block(tabId, url, group, verdict);
 }
 
 async function block(tabId, url, group, verdict) {

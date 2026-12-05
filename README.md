@@ -1,6 +1,6 @@
 # x25519-hater
 
-A Chrome/Brave extension that refuses to show a page when its TLS connection negotiated a key exchange that is not post-quantum safe, such as plain X25519 or P-256. Hybrid groups like X25519MLKEM768 pass. Plain `http://` pages are blocked too. The popup shows the current site's key-exchange group and lets you whitelist it.
+A Chrome/Brave extension that refuses to show a page when its TLS connection negotiated a key exchange that is not post-quantum safe, such as plain X25519 or P-256. Hybrid groups like X25519MLKEM768 pass. Plain `http://` pages are blocked, except localhost development sites. The popup shows the current site's key-exchange group and lets you whitelist it.
 
 Plain JS.
 
@@ -22,7 +22,7 @@ Launching the browser with `--silent-debugger-extension-api` hides the bar.
 | --- | --- | --- |
 | Contains ML-KEM or Kyber (`X25519MLKEM768`) | post-quantum | allowed |
 | Anything else (`X25519`, `P-256`, unknown names) | classical | blocked |
-| No TLS (`http://`) | plaintext | blocked |
+| No TLS (`http://`) | plaintext | blocked, except `localhost` and its subdomains |
 | None reported (cache, back/forward cache) | the host's last observed verdict this session, else one cache-bypassing reload, else unknown | unknown is allowed |
 
 Whitelisted hostnames (exact match) are always allowed. Only top-level pages are judged; iframes and subresources are not.
