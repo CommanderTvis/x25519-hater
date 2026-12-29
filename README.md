@@ -21,10 +21,10 @@ Launching the browser with `--silent-debugger-extension-api` hides the bar.
 | Negotiated group | Verdict | Result |
 | --- | --- | --- |
 | Contains ML-KEM or Kyber (`X25519MLKEM768`) | post-quantum | allowed |
-| Anything else (`X25519`, `P-256`, unknown names) | classical | blocked |
-| No TLS (`http://`) | plaintext | blocked, except `localhost` and its subdomains |
+| Anything else (`X25519`, `P-256`, unknown names) | classical | blocked, except `127.0.0.1` |
+| No TLS (`http://`) | plaintext | blocked, except `localhost`, its subdomains, and `127.0.0.1` |
 | None reported (cache, back/forward cache) | the host's last observed verdict this session, else one cache-bypassing reload, else unknown | unknown is allowed |
 
-Whitelisted hostnames (exact match) are always allowed. Only top-level pages are judged; iframes and subresources are not.
+Whitelisted hostnames (exact match) and `127.0.0.1` are always allowed. Only top-level pages are judged; iframes and subresources are not.
 
 A blocked page may show for a moment before the block page replaces it: the group is known only once the response arrives.

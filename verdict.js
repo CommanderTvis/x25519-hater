@@ -34,8 +34,9 @@ export function verdictFor(url, group) {
 
 /** Verdicts that get a non-whitelisted page replaced by the block page. */
 export function isBlocking(verdict, url) {
+  const host = hostOf(url)?.replace(/\.$/, '');
+  if (host === '127.0.0.1') return false;
   if (verdict === 'classical') return true;
   if (verdict !== 'plaintext') return false;
-  const host = hostOf(url)?.replace(/\.$/, '');
   return host !== 'localhost' && !host?.endsWith('.localhost');
 }

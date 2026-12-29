@@ -238,8 +238,8 @@ The decisions are recorded in the control blocks above. The ones that shape ever
 - The repository directory loads as-is: no build step, no generated files, no `node_modules`, no third-party code.
 - The code uses only APIs common to Brave and Chrome; nothing branches on which browser it runs in.
 - The extension never sends anything over the network itself. It reads response metadata the browser already has.
-- A top-level page whose response reported a classical group, on a host not on the whitelist, is stopped and replaced by the block page as soon as the response is seen.
-- Plain HTTP is blocked except on `localhost` and its subdomains.
+- A top-level page whose response reported a classical group, on a host other than `127.0.0.1` and not on the whitelist, is stopped and replaced by the block page as soon as the response is seen.
+- Plain HTTP is blocked except on `localhost`, its subdomains, and `127.0.0.1`.
 - The whitelist changes only through an explicit user action in the popup or on the block page.
 - `isPostQuantum` treats any group it does not recognise as classical.
 - When the extension is not inspecting a tab, the popup says so; it never shows a verdict it did not observe.
